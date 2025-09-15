@@ -7,6 +7,7 @@ import random
 UDP_IP = "192.168.2.100"
 UDP_PORT = 217
 
+PROTOCOL_VERSION = "V1"
 
 # Create UDP socket
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -58,7 +59,7 @@ while True:
                 value = round(value, 2)
 
             # Create payload string
-            message = f"{sensor['id']}:{sensor['type']}:{value}"
+            message = f"{PROTOCOL_VERSION}:{sensor['id']}:{sensor['type']}:{value}"
 
             # Send UDP packet
             sock.sendto(message.encode(), (UDP_IP, UDP_PORT + sensor["priority"]))
@@ -68,5 +69,5 @@ while True:
 
     time.sleep(0.1)  # Small delay to prevent busy loop
     
-# The reason it is sent like ID:TYPE:VALUE is to allow easy parsing on the receiving end.
-# For example, PSU001:T:45.3 means the temperature reading from power supply unit 001 is 45.3°C.
+# The reason it is sent like PROTOCOL_VERSION:ID:TYPE:VALUE is to allow easy parsing on the receiving end.
+# For example, V1;PSU001:T:45.3 means the temperature reading from power supply unit 001 is 45.3°C.
